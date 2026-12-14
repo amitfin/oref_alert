@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Run
-        uses: streetsidesoftware/cspell-action@v9
+        uses: streetsidesoftware/cspell-action@v10
         with:
           incremental_files_only: false
           files: |
