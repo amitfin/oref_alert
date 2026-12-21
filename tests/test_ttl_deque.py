@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING
 
 from custom_components.oref_alert.ttl_deque import TTLDeque
@@ -51,7 +51,7 @@ def test_contains_respects_ttl(freezer: FrozenDateTimeFactory) -> None:
 def test_out_of_order(freezer: FrozenDateTimeFactory) -> None:
     """Test items are kept from newest to oldest when added out of order."""
     deque = TTLDeque(10)
-    now = datetime.now().astimezone()
+    now = datetime.now(UTC)
     deque.add(3, now - timedelta(minutes=3))
     deque.add(1, now - timedelta(minutes=1))
     deque.add(2, now - timedelta(minutes=2))
