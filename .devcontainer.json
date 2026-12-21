@@ -13,7 +13,11 @@
     // Activate .venv for every terminal, task and git command in the container.
     "remoteEnv": {
         "VIRTUAL_ENV": "${containerWorkspaceFolder}/.venv",
-        "PATH": "${containerWorkspaceFolder}/.venv/bin:${containerEnv:PATH}"
+        "PATH": "${containerWorkspaceFolder}/.venv/bin:${containerEnv:PATH}",
+        // Keep the pnpm store and Python bytecode on the container's disk, not in
+        // the in-memory mounts (pnpm would put its store inside node_modules).
+        "pnpm_config_store_dir": "~/.local/share/pnpm/store",
+        "PYTHONPYCACHEPREFIX": "/root/.cache/pycache"
     },
     "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
     "postStartCommand": "scripts/setup",
