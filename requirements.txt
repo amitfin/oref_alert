@@ -1,3 +1,4 @@
+pytest-homeassistant[bluetooth]
 shapely==2.2.0
 paho-mqtt
 aiofiles
@@ -8,3 +9,4 @@ ruff
 mypy
 prek
 pytest-skip-slow
+pytest-cov
