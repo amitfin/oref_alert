@@ -21,6 +21,9 @@
     },
     "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
     "postStartCommand": "scripts/setup",
+    // Attach VS Code only after setup has filled .venv, so the Python extension
+    // finds the interpreter instead of warning that it can't be resolved.
+    "waitFor": "postStartCommand",
     "forwardPorts": [
         8123
     ],
