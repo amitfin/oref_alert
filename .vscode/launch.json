@@ -54,7 +54,7 @@
                     "remoteRoot": "/config"
                 },
                 {
-                    "localRoot": "/usr/local/lib/python3.14/site-packages/homeassistant",
+                    "localRoot": "${workspaceFolder}/.venv/lib/python3.14/site-packages/homeassistant",
                     "remoteRoot": "/usr/src/homeassistant/homeassistant"
                 },
             ],

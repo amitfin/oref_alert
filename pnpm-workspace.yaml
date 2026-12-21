@@ -1,0 +1,3 @@
+# Link packages into node_modules as symlinks to the pnpm store, so clearing
+# the store frees the space (node_modules is rebuilt by scripts/setup).
+enableGlobalVirtualStore: true

@@ -10,6 +10,7 @@ __pycache__
 #JS
 node_modules/
 package-lock.json
+pnpm-lock.yaml
 coverage/
 
 # misc
@@ -28,3 +29,6 @@ custom_components/oref_alert/cards/oref-alert-polygons.js
 
 # Config directory of the hass fixture (pytest-homeassistant), e.g. default blueprints
 tests/testing_config
+
+# Python virtual environment (host setup)
+.venv/

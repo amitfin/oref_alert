@@ -28,5 +28,11 @@
     "@vitest/coverage-v8": "^5",
     "jsdom": "^31",
     "vitest": "^5"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": ">=12"
+    }
   }
 }

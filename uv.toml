@@ -1,0 +1,3 @@
+# Link packages into .venv as symlinks to the uv cache, so clearing the
+# cache frees the space (the venv is rebuilt by scripts/setup).
+link-mode = "symlink"

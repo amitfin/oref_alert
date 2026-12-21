@@ -56,6 +56,20 @@ Home Assistant instance running and already configured with the included
 [`configuration.yaml`](./config/configuration.yaml)
 file.
 
+You can also develop directly on the host, without a container. Install
+[uv](https://docs.astral.sh/uv/) and [pnpm](https://pnpm.io/), then run
+`scripts/setup`. It creates a `.venv` with Python 3.14 and installs the
+JS dependencies with pnpm. Both link packages from their shared caches as
+symlinks (see `uv.toml` and `pnpm-workspace.yaml`), so clearing the caches
+(`uv cache clean`, and deleting the folder `pnpm store path` prints) frees
+the space; run `scripts/setup` again afterwards. Activate the venv with
+`source .venv/bin/activate` before running tools such as `pytest` yourself;
+`scripts/lint`, `scripts/develop` and the commit hooks use `.venv` on their own.
+In the container `.venv` is always active. The container keeps its own
+`.venv`, `node_modules` and git hooks in in-memory Docker volumes, so the
+container and the host setup can share one checkout; `scripts/setup` rebuilds
+them each time the container starts.
+
 ## License
 
 By contributing, you agree that your contributions will be licensed under its MIT License.

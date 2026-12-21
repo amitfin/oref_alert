@@ -4,11 +4,21 @@ set -e
 
 cd "$(dirname "$0")/.."
 
-python3 -m pip install --upgrade pip --root-user-action ignore
-python3 -m pip install uv --root-user-action ignore
-uv pip install --system --prerelease-package pytest-homeassistant=allow -r requirements.txt
+# Empty rather than delete: in the devcontainer these are volume mounts.
+shopt -s dotglob
+rm -rf .venv/* node_modules/*
+rm -f package-lock.json pnpm-lock.yaml .devcontainer-lock.json
 
-rm -rf node_modules package-lock.json .devcontainer-lock.json
-npm install --no-audit --no-fund
+# Checked after emptying .venv, which may hold a uv that is now gone.
+if ! command -v uv > /dev/null; then
+    python3 -m pip install uv --root-user-action ignore
+fi
 
-prek install
+uv venv --allow-existing --quiet .venv
+uv pip install --python .venv/bin/python --prerelease-package pytest-homeassistant=allow -r requirements.txt
+
+pnpm install
+
+# Write the hook as a file in .git/hooks (a volume in the devcontainer), not as
+# an entry in .git/config, which newer git supports but the container shares.
+.venv/bin/prek install --git-dir "$(git rev-parse --git-common-dir)" --hook-command "${PWD}/.venv/bin/prek"

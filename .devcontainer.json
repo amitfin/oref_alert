@@ -1,7 +1,22 @@
 {
     "name": "oref_alert",
     "image": "mcr.microsoft.com/devcontainers/python:3.14",
-    "postCreateCommand": "scripts/setup && git config --global --add safe.directory ${containerWorkspaceFolder}",
+    // The container keeps its own .venv, node_modules and git hooks in in-memory
+    // (tmpfs) volumes, so it can share this checkout with a setup on the host.
+    // They hold mostly symlinks into the container's caches and are emptied
+    // whenever the container stops; scripts/setup rebuilds them on each start.
+    "mounts": [
+        "source=oref-alert-${devcontainerId}-venv,target=${containerWorkspaceFolder}/.venv,type=volume,volume-opt=type=tmpfs,volume-opt=device=tmpfs",
+        "source=oref-alert-${devcontainerId}-node-modules,target=${containerWorkspaceFolder}/node_modules,type=volume,volume-opt=type=tmpfs,volume-opt=device=tmpfs",
+        "source=oref-alert-${devcontainerId}-git-hooks,target=${containerWorkspaceFolder}/.git/hooks,type=volume,volume-opt=type=tmpfs,volume-opt=device=tmpfs"
+    ],
+    // Activate .venv for every terminal, task and git command in the container.
+    "remoteEnv": {
+        "VIRTUAL_ENV": "${containerWorkspaceFolder}/.venv",
+        "PATH": "${containerWorkspaceFolder}/.venv/bin:${containerEnv:PATH}"
+    },
+    "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
+    "postStartCommand": "scripts/setup",
     "forwardPorts": [
         8123
     ],
@@ -38,7 +53,7 @@
                 "python.analysis.typeCheckingMode": "basic",
                 "python.analysis.diagnosticMode": "workspace",
                 "python.analysis.autoImportCompletions": true,
-                "python.defaultInterpreterPath": "/usr/local/bin/python",
+                "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
                 "[python]": {
                     "editor.defaultFormatter": "charliermarsh.ruff",
                     "editor.tabSize": 4

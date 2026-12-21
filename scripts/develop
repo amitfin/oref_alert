@@ -4,6 +4,8 @@ set -e
 
 cd "$(dirname "$0")/.."
 
+source .venv/bin/activate
+
 # Create config dir if not present
 if [[ ! -d "${PWD}/config" ]]; then
     mkdir -p "${PWD}/config"

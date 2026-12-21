@@ -4,6 +4,8 @@ set -e
 
 cd "$(dirname "$0")/.."
 
+source .venv/bin/activate
+
 if [[ "${1:-}" == "--no-fix" ]]; then
   ruff format . --check
   ruff check .
@@ -13,4 +15,4 @@ else
 fi
 mypy --strict custom_components/oref_alert
 
-npx --yes @biomejs/biome check
+pnpm exec biome check

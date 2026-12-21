@@ -12,7 +12,7 @@ hooks = [
   {
     id = "pytest",
     name = "pytest",
-    entry = "pytest --slow",
+    entry = ".venv/bin/pytest --slow",
     language = "system",
     pass_filenames = false,
     always_run = true
@@ -20,7 +20,7 @@ hooks = [
   {
     id = "js-lint",
     name = "js-lint",
-    entry = "npx --yes @biomejs/biome check --write",
+    entry = "pnpm exec biome check --write",
     language = "system",
     pass_filenames = false,
     always_run = true
@@ -28,7 +28,7 @@ hooks = [
   {
     id = "test",
     name = "test",
-    entry = "npm run test",
+    entry = "pnpm test",
     language = "system",
     pass_filenames = false,
     always_run = true
