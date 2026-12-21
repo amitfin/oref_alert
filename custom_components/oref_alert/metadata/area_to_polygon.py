@@ -3,7 +3,7 @@
 import gzip
 import json
 from pathlib import Path
-from typing import Final
+from typing import Final, cast
 
 import aiofiles
 from shapely.geometry import Point, Polygon
@@ -27,7 +27,7 @@ async def init_area_to_polygon() -> dict[str, list[tuple[float, float]]]:
     except FileNotFoundError:
         async with aiofiles.open(POLYGONS_GZ_FILE, mode="rb") as file:
             content = gzip.decompress(await file.read())
-    _area_to_polygon = json.loads(content)
+    _area_to_polygon = cast("dict[str, list[tuple[float, float]]]", json.loads(content))
     return _area_to_polygon
 
 
